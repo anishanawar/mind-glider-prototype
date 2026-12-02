@@ -72,4 +72,40 @@ It runs in a sandboxed iframe with an opaque origin and a CSP that blocked a tes
 
 Generated instruments can be wrong or misleading, and nothing checks their models of the world. Whether gliding helps people think better is untested here; that needs a study.
 
+## Possible safety fixes and improvements
+
+Proposed work, roughly in priority order within each group. None of this is implemented yet.
+
+### Safety fixes
+
+| Gap today | Possible fix | How to check it |
+|---|---|---|
+| Frame can navigate itself and leak settings | Run generated code in a worker that emits a restricted drawing format, with no DOM; as an interim step, restrict frame destinations with a host-page CSP | Try links, forms, `location` and meta refresh; confirm no request leaves |
+| The host checks which frame sent a message, but not its contents | Validate type, size and rate on the host; treat all readouts and errors as untrusted | Send malformed and flooding messages from a test instrument |
+| Thumbnails have no hang detection | Give every frame a time limit and limit how many run at once | Put an endless loop in a thumbnail |
+| Opening an imported trail runs the code inside it | Show the code and ask before running an imported trail | Import a trail with hostile code; confirm nothing runs before consent |
+| Hunch is sent to the model without notice | Keep it local by default, with a clear opt-in to share | Inspect the request with sharing off and on |
+| Fallback model is not disclosed | Record and show which model built each version | Simulate a fallback response |
+| Generation has no rate or spending limit | Add a rate limit and budget; require sign-in before any deployment | Send requests past each limit |
+
+### Honesty and evaluation
+
+- **Independent checks:** have a separate reviewer, human or model, look for hidden assumptions, steering defaults and missing dimensions. A model reviewer can share the same blind spots.
+- **Test the controls:** vary each control and flag those with no visible effect or with one end that always wins.
+- **Provenance:** mark numbers and formulas as sourced, user-supplied or invented.
+- **Real-model evaluation:** run a fixed prompt set, including adversarial prompts, and report every failure: crashes, dead controls, misleading models and refusals.
+- **User study:** compare with a chat answer and a static tool. Measure the number and diversity of options considered, reasons for changing course, decision quality, and later performance without the tool. Variant count alone does not show better thinking.
+- **Automated tests:** cover sandbox escapes, counting, branching, import and reshape in CI.
+
+### Example and interface improvements
+
+- Fix the thesis example's work past midnight, and replace its invented formulas or let people edit them.
+- Measure grouping in the flock, and save simulation state so a stop restores exactly.
+- Compare the landing page against the session's start, including after a reshape.
+- Run a keyboard and screen-reader audit. Sandboxed drawings need text descriptions.
+
+### Risks these would not remove
+
+A convincing instrument can still frame the problem wrongly, and choosing which controls exist shapes what people consider. A sandbox limits what code can do; it does not make the instrument's model of the world true.
+
 Code: `server/api.ts` (prompt and API call), `src/glider.ts` (schema, variants, trail), `src/Stage.tsx` (sandbox), `src/Flight.tsx` (exploration UI), `src/examples.ts`.
