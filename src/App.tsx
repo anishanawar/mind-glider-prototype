@@ -71,7 +71,7 @@ export default function App() {
 
       <section>
         <h2>Try one without a key</h2>
-        <p className="quiet">Written by hand for this prototype. Your hunch above carries over.</p>
+        <p className="quiet">Bundled examples, written with Claude Code rather than generated in this app. Your hunch above carries over.</p>
         <ul className="list">
           {examples.map((x) => (
             <li key={x.prompt}><button className="link" onClick={() => add(newSession(x.prompt, hunch, x.glider))}>{x.prompt}</button><span>{x.glider.question}</span></li>

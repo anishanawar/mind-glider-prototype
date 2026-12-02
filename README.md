@@ -5,7 +5,7 @@ Ask an LLM for an instrument, not a result. It writes a small interactive enviro
 ![Exploring the jazz poster instrument, with nearby variants and a branching trail](docs/explore.jpg)
 
 ```mermaid
-flowchart LR
+flowchart TB
   A[Prompt and optional hunch] --> B[Claude writes an instrument]
   B --> C[Sandboxed frame]
   C --> D[Glide: controls, map, nearby variants]
@@ -20,7 +20,7 @@ flowchart LR
 |---|---|---|
 | ![Prompt and hunch form](docs/home.jpg) | ![Flock simulation with a map of visited settings](docs/flock.jpg) | ![Landing page comparing the hunch with the journey](docs/landing.jpg) |
 
-Screenshots show hand-written example instruments driven by a script. The flock and poster are not LLM output.
+Screenshots show bundled examples, driven by a script. Claude Code wrote these examples during development; the app did not generate them at runtime.
 
 ## Status
 
@@ -32,14 +32,14 @@ A prototype built with AI assistance (Claude Code). The generate and reshape pat
 | Flock | 120 | 119 | 7 | 0 |
 | Thesis week | 120 | 114 | 7 | 0 |
 
-These were seeded random moves through the UI on the hand-written examples, run once. They show capacity, not human use or benefit. The poster's title-size range was narrowed afterwards to stop clipping.
+These were seeded random moves through the UI on the bundled examples, run once. They show capacity, not human use or benefit. The poster's title-size range was narrowed afterwards to stop clipping.
 
 ## Run
 
     npm install
     npm run dev
 
-The three examples are written by hand and need no key. To generate instruments, copy `.env.example` to `.env`, add an Anthropic API key, and restart. Generation runs in the Vite dev server so the key stays out of the browser; a deployed build would need its own server.
+The three bundled examples were written by Claude Code during development and need no key. To generate instruments, copy `.env.example` to `.env`, add an Anthropic API key, and restart. Generation runs in the Vite dev server so the key stays out of the browser; a deployed build would need its own server.
 
 ## Design choices
 

@@ -1,6 +1,6 @@
 import type { Control, Glider } from './glider.ts'
 
-// Hand-written, so the workflow can be tried without an API key.
+// Bundled (written by Claude Code during development, not generated at runtime), so the workflow can be tried without an API key.
 const s = (id: string, label: string, min: number, max: number, step: number, initial: number, why: string): Control =>
   ({ id, label, kind: 'slider', why, min, max, step, options: [], initial: String(initial) })
 const o = (id: string, label: string, options: string[], why: string): Control =>
